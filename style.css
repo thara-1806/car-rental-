@@ -1,0 +1,394 @@
+/* ==========================================================================
+   VELOCE RENTALS - CUSTOM STYLESHEET & RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+:root {
+  --bg-white: #ffffff;
+  --bg-light-gray: #f8f9fa;
+  --dark-navy: #0f172a;
+  --dark-navy-light: #1e293b;
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --text-muted: #64748b;
+}
+
+/* Base Typography & Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--dark-navy);
+  background-color: var(--bg-white);
+  overflow-x: hidden;
+}
+
+/* Utility Color & Typography Classes */
+.bg-dark-navy {
+  background-color: var(--dark-navy) !important;
+}
+
+.bg-light-gray {
+  background-color: var(--bg-light-gray);
+}
+
+.text-dark-navy {
+  color: var(--dark-navy);
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+.bg-accent-subtle {
+  background-color: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.max-w-650 {
+  max-width: 650px;
+}
+
+/* Custom Brand Buttons */
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--dark-navy);
+  transition: all 0.25s ease;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--dark-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+/* ==================== 1. NAVBAR ==================== */
+.custom-navbar {
+  background-color: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: var(--dark-navy);
+  font-size: 1.15rem;
+}
+
+.custom-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+  color: var(--accent);
+}
+
+/* ==================== 2. HERO & BOOKING WIDGET ==================== */
+.hero-section {
+  position: relative;
+  min-height: 82vh;
+  padding: 5rem 0 8rem;
+  background: linear-gradient(
+      105deg,
+      rgba(15, 23, 42, 0.92) 0%,
+      rgba(15, 23, 42, 0.72) 55%,
+      rgba(15, 23, 42, 0.35) 100%
+    ),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=85")
+      center/cover no-repeat;
+}
+
+.hero-title {
+  font-size: 3.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+/* Overlapping Booking Card */
+.booking-widget-wrapper {
+  margin-top: -75px;
+  position: relative;
+  z-index: 10;
+}
+
+.booking-widget-card {
+  background-color: var(--bg-white);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.hero-buttons .btn {
+  padding: 0.65rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.booking-widget-card .form-control,
+.booking-widget-card .form-select {
+  min-height: 42px;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.booking-widget-card .form-control,
+.booking-widget-card .form-select {
+  font-size: 0.95rem;
+  border-color: #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.booking-widget-card .form-control:focus,
+.booking-widget-card .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
+  background-color: #ffffff;
+}
+
+/* ==================== 3. FLEET FILTER & VEHICLE CARDS ==================== */
+.filter-btn {
+  border: 1px solid #cbd5e1;
+  color: var(--dark-navy);
+  font-weight: 600;
+  padding: 0.5rem 1.35rem;
+  border-radius: 50rem;
+  background-color: var(--bg-white);
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--dark-navy);
+  border-color: var(--dark-navy);
+  color: var(--accent);
+}
+
+.car-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12) !important;
+}
+
+.car-img-wrap {
+  height: 220px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.car-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.car-card:hover .car-img-wrap img {
+  transform: scale(1.06);
+}
+
+/* ==================== 4 & 5. FEATURES & HOW IT WORKS ==================== */
+.feature-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background-color: rgba(245, 158, 11, 0.14);
+  color: var(--accent-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+}
+
+.step-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--dark-navy);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}
+
+/* ==================== 6. PROMO BANNER & TESTIMONIALS ==================== */
+.promo-banner {
+  background: linear-gradient(120deg, var(--dark-navy) 0%, var(--dark-navy-light) 100%);
+  border-left: 6px solid var(--accent);
+}
+
+.avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--dark-navy);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== 7. FOOTER ==================== */
+.custom-footer {
+  background-color: var(--dark-navy);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  padding-left: 4px;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-link:hover {
+  background-color: var(--accent);
+  color: var(--dark-navy);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   EXPLICIT RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* 1. Large Desktops (min-width: 1200px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1240px;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 580px;
+  }
+}
+
+/* 2. Tablets & Small Laptops (max-width: 991.98px) */
+@media (max-width: 991.98px) {
+  .custom-navbar .navbar-collapse {
+    background-color: var(--dark-navy-light);
+    padding: 1.25rem;
+    border-radius: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .nav-cta-group {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 4.5rem 0 4rem;
+  }
+
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  /* Prevent overlapping hero text on tablet viewports */
+  .booking-widget-wrapper {
+    margin-top: 2rem;
+  }
+}
+
+/* 3. Mobile Devices (max-width: 575.98px) */
+@media (max-width: 575.98px) {
+  .hero-section {
+    padding: 3.5rem 0 3rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .booking-widget-card {
+    padding: 1.5rem !important;
+  }
+
+  .car-card .card-body {
+    padding: 1.25rem !important;
+  }
+
+  .car-img-wrap {
+    height: 190px;
+  }
+
+  .footer-cols {
+    text-align: center;
+  }
+}

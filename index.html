@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloce Rentals | Premium Car Rental & Mobility</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. STICKY RESPONSIVE NAVBAR ==================== -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar py-3">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#home">
+          <span class="brand-icon me-2"><i class="bi bi-speedometer2"></i></span>
+          VELOCE<span class="text-accent">.</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links & CTA -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Fleet</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#offers">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 nav-cta-group">
+            <a href="#fleet" class="btn btn-outline-light btn-sm px-3 py-2 rounded-pill">Sign In</a>
+            <button type="button" class="btn btn-accent btn-sm px-4 py-2 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Quick Reservation">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO & FLOATING BOOKING WIDGET ==================== -->
+    <section id="home" class="hero-section d-flex align-items-center">
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8 col-xl-7 text-white hero-content">
+            <span class="badge bg-accent-subtle text-accent px-3 py-2 rounded-pill mb-3 fw-semibold">
+              <i class="bi bi-stars me-1"></i> Premium Fleet • Instant Confirmation
+            </span>
+            <h1 class="hero-title fw-extrabold mb-3">
+              Drive the Extraordinary, <span class="text-accent">Anywhere</span> You Go.
+            </h1>
+            <p class="hero-subtitle text-light opacity-75 mb-4">
+              From agile city sedans to commanding luxury SUVs and zero-emission EVs—experience transparent pricing, flexible pickups, and 24/7 concierge support.
+            </p>
+            <div class="d-flex flex-wrap gap-3 hero-buttons">
+              <a href="#fleet" class="btn btn-accent px-3 py-2 rounded-3 fw-semibold">
+                Explore Our Fleet <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+              <a href="#how-it-works" class="btn btn-outline-light px-3 py-2 rounded-3 fw-semibold">
+                How It Works
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping Quick Search / Booking Card -->
+    <section class="booking-widget-wrapper">
+      <div class="container">
+        <div class="card booking-widget-card border-0 shadow-lg rounded-4 p-3 p-lg-4">
+          <form id="quickSearchForm" class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-lg-3">
+              <label for="pickupLocation" class="form-label fw-semibold small text-uppercase text-muted">
+                <i class="bi bi-geo-alt-fill text-accent me-1"></i> Pick-up Location
+              </label>
+              <input type="text" class="form-control" id="pickupLocation" placeholder="City, Airport, or Hotel" required />
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <label for="pickupDate" class="form-label fw-semibold small text-uppercase text-muted">
+                <i class="bi bi-calendar-event text-accent me-1"></i> Pick-up Date & Time
+              </label>
+              <input type="datetime-local" class="form-control" id="pickupDate" required />
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <label for="returnDate" class="form-label fw-semibold small text-uppercase text-muted">
+                <i class="bi bi-calendar-check text-accent me-1"></i> Return Date
+              </label>
+              <input type="datetime-local" class="form-control" id="returnDate" required />
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <label for="carTypeSelect" class="form-label fw-semibold small text-uppercase text-muted">
+                <i class="bi bi-car-front-fill text-accent me-1"></i> Car Type
+              </label>
+              <select class="form-select" id="carTypeSelect">
+                <option value="all" selected>All Vehicles</option>
+                <option value="sedan">Sedan</option>
+                <option value="suv">SUV</option>
+                <option value="luxury">Luxury</option>
+                <option value="electric">Electric</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-lg-2 d-grid">
+              <button type="submit" class="btn btn-accent py-2 fw-bold">
+                <i class="bi bi-search me-1"></i> Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.872032495787!2d77.62947187484055!3d12.91594528739424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac470931839411%3A0xd5ca641a983f56bc!2sArtlysoft%20Private%20Limited!5e0!3m2!1sen!2sin!4v1797484989905!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <!-- ==================== 3. VEHICLE FLEET SHOWCASE ==================== -->
+    <section id="fleet" class="py-5 my-lg-4">
+      <div class="container">
+        <div class="text-center max-w-650 mx-auto mb-5">
+          <span class="text-accent fw-bold text-uppercase small tracking-wide">Our Fleet</span>
+          <h2 class="fw-bold display-6 mt-1">Choose Your Perfect Ride</h2>
+          <p class="text-muted">Well-maintained, late-model vehicles inspected before every handover.</p>
+
+          <!-- Category Filter Buttons -->
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" id="fleetFilterBtns" role="group" aria-label="Vehicle Category Filter">
+            <button type="button" class="btn filter-btn active" data-filter="all">All</button>
+            <button type="button" class="btn filter-btn" data-filter="sedan">Sedan</button>
+            <button type="button" class="btn filter-btn" data-filter="suv">SUV</button>
+            <button type="button" class="btn filter-btn" data-filter="luxury">Luxury</button>
+            <button type="button" class="btn filter-btn" data-filter="electric">Electric</button>
+          </div>
+        </div>
+
+        <!-- Responsive Fleet Grid (3 col desktop, 2 col tablet, 1 col mobile) -->
+        <div class="row g-4" id="fleetGrid">
+          
+          <!-- Car 1: Sedan -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="sedan">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="BMW 3 Series Sedan" />
+                <span class="badge bg-dark-navy text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">Sedan</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">BMW 330i Sport</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 4.9</div>
+                </div>
+                <p class="text-muted small mb-3">Executive comfort with agile city & highway handling.</p>
+
+                <!-- Key Specs -->
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 5 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> Automatic</div>
+                  <div class="col-6"><i class="bi bi-fuel-pump-fill text-accent me-1"></i> Petrol</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 3 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;6,225</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="BMW 330i Sport (&#8377;6,225/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Car 2: SUV -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="suv">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Range Rover Velar SUV" />
+                <span class="badge bg-dark-navy text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">SUV</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">Range Rover Velar</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 5.0</div>
+                </div>
+                <p class="text-muted small mb-3">All-wheel drive capability paired with spacious cabin luxury.</p>
+
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 5 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> Automatic</div>
+                  <div class="col-6"><i class="bi bi-fuel-pump-fill text-accent me-1"></i> Hybrid</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 5 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;9,960</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Range Rover Velar (&#8377;9,960/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Car 3: Electric -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="electric">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Tesla Model 3 Electric" />
+                <span class="badge bg-success text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">Electric</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">Tesla Model 3 Long Range</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 4.9</div>
+                </div>
+                <p class="text-muted small mb-3">350-mile range with Autopilot and supercharger access.</p>
+
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 5 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> Single-Speed</div>
+                  <div class="col-6"><i class="bi bi-lightning-charge-fill text-accent me-1"></i> Electric</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 3 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;7,387</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Tesla Model 3 Long Range (&#8377;7,387/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Car 4: Luxury -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="luxury">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Porsche 911 Carrera Luxury" />
+                <span class="badge bg-accent text-dark position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill fw-semibold">Luxury</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">Porsche 911 Carrera</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 5.0</div>
+                </div>
+                <p class="text-muted small mb-3">Iconic flat-six performance for unforgettable weekend drives.</p>
+
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 2+2 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> PDK Auto</div>
+                  <div class="col-6"><i class="bi bi-fuel-pump-fill text-accent me-1"></i> Petrol</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 2 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;17,430</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Porsche 911 Carrera (&#8377;17,430/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Car 5: Sedan -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="sedan">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Mercedes-Benz C-Class Sedan" />
+                <span class="badge bg-dark-navy text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">Sedan</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">Mercedes-Benz C300</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 4.8</div>
+                </div>
+                <p class="text-muted small mb-3">Refined MBUX cockpit with ambient lighting and smooth ride.</p>
+
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 5 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> Automatic</div>
+                  <div class="col-6"><i class="bi bi-fuel-pump-fill text-accent me-1"></i> Petrol</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 3 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;6,806</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Mercedes-Benz C300 (&#8377;6,806/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Car 6: Electric SUV -->
+          <div class="col-12 col-md-6 col-lg-4 fleet-item" data-category="electric">
+            <article class="card car-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="position-relative car-img-wrap">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Audi e-tron GT Electric" />
+                <span class="badge bg-success text-white position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">Electric</span>
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title fw-bold mb-0">Audi e-tron GT</h5>
+                  <div class="text-warning small"><i class="bi bi-star-fill"></i> 4.9</div>
+                </div>
+                <p class="text-muted small mb-3">Quattro electric performance with rapid 800V fast charging.</p>
+
+                <div class="row g-2 text-muted small border-top border-bottom py-3 my-2">
+                  <div class="col-6"><i class="bi bi-people-fill text-accent me-1"></i> 5 Seats</div>
+                  <div class="col-6"><i class="bi bi-gear-fill text-accent me-1"></i> Automatic</div>
+                  <div class="col-6"><i class="bi bi-lightning-charge-fill text-accent me-1"></i> Electric</div>
+                  <div class="col-6"><i class="bi bi-briefcase-fill text-accent me-1"></i> 4 Bags</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-dark-navy">&#8377;12,035</span>
+                    <span class="text-muted small">/ day</span>
+                  </div>
+                  <button type="button" class="btn btn-accent fw-semibold px-4 rounded-3 rent-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Audi e-tron GT (&#8377;12,035/day)">
+                    Rent Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WHY CHOOSE US (4-COLUMN VALUE PROP) ==================== -->
+    <section class="py-5 bg-light-gray">
+      <div class="container py-lg-3">
+        <div class="text-center max-w-650 mx-auto mb-5">
+          <span class="text-accent fw-bold text-uppercase small">Why Veloce</span>
+          <h2 class="fw-bold display-6 mt-1">Built Around Your Peace of Mind</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center feature-card">
+              <div class="feature-icon mx-auto mb-3"><i class="bi bi-headset"></i></div>
+              <h5 class="fw-bold">24/7 Roadside Assistance</h5>
+              <p class="text-muted small mb-0">Round-the-clock emergency dispatch and replacement vehicle support anywhere you travel.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center feature-card">
+              <div class="feature-icon mx-auto mb-3"><i class="bi bi-tag-fill"></i></div>
+              <h5 class="fw-bold">Zero Hidden Fees</h5>
+              <p class="text-muted small mb-0">Upfront daily rates with taxes and standard coverage clearly itemized before checkout.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center feature-card">
+              <div class="feature-icon mx-auto mb-3"><i class="bi bi-calendar-x-fill"></i></div>
+              <h5 class="fw-bold">Free Cancellation</h5>
+              <p class="text-muted small mb-0">Plans changed? Cancel or modify your booking up to 24 hours prior at zero cost.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center feature-card">
+              <div class="feature-icon mx-auto mb-3"><i class="bi bi-shield-check"></i></div>
+              <h5 class="fw-bold">Sanitized & Insured Fleet</h5>
+              <p class="text-muted small mb-0">Multi-point safety inspection, deep interior sanitization, and comprehensive insurance included.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOW IT WORKS (3-STEP PROCESS) ==================== -->
+    <section id="how-it-works" class="py-5 my-lg-4">
+      <div class="container">
+        <div class="text-center max-w-650 mx-auto mb-5">
+          <span class="text-accent fw-bold text-uppercase small">Simple Process</span>
+          <h2 class="fw-bold display-6 mt-1">Hit the Road in 3 Easy Steps</h2>
+        </div>
+
+        <div class="row g-4 position-relative step-row">
+          <div class="col-12 col-md-4 text-center">
+            <div class="step-badge mx-auto mb-3">01</div>
+            <h5 class="fw-bold">Choose Location & Dates</h5>
+            <p class="text-muted small px-lg-3">Select your nearest airport or city hub and set your preferred pickup and return times.</p>
+          </div>
+
+          <div class="col-12 col-md-4 text-center">
+            <div class="step-badge mx-auto mb-3">02</div>
+            <h5 class="fw-bold">Select Your Car</h5>
+            <p class="text-muted small px-lg-3">Compare sedans, SUVs, luxury coupes, or EVs and lock in your exact model online.</p>
+          </div>
+
+          <div class="col-12 col-md-4 text-center">
+            <div class="step-badge mx-auto mb-3">03</div>
+            <h5 class="fw-bold">Pick Up & Drive</h5>
+            <p class="text-muted small px-lg-3">Skip the long counter lines with digital verification and drive away in minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SPECIAL OFFERS & TESTIMONIALS ==================== -->
+    <section id="offers" class="py-5 bg-light-gray">
+      <div class="container">
+        <!-- Promotional Discount Banner -->
+        <div class="promo-banner rounded-4 p-4 p-lg-5 text-white mb-5 shadow">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="badge bg-accent text-dark fw-bold px-3 py-2 rounded-pill mb-2">LIMITED WEEKEND DEAL</span>
+              <h3 class="fw-bold display-6 mb-2">Get 20% Off Your First Weekend Rental</h3>
+              <p class="text-light opacity-75 mb-0">Use promo code <strong class="text-accent">VELOCE20</strong> at checkout on any 3-day weekend booking.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <button type="button" class="btn btn-accent btn-lg px-4 py-3 fw-bold rounded-3" data-bs-toggle="modal" data-bs-target="#bookingModal" data-car="Weekend Special (20% OFF Applied)">
+                Claim Offer Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div id="reviews" class="text-center max-w-650 mx-auto mb-5 pt-3">
+          <span class="text-accent fw-bold text-uppercase small">Testimonials</span>
+          <h2 class="fw-bold display-6 mt-1">Trusted by 15,000+ Drivers</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">"Picked up a Tesla Model 3 right outside the terminal. Spotless interior, 95% battery charge waiting, and zero surprise fees on return."</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="avatar-circle me-3">AM</div>
+                <div>
+                  <h6 class="fw-bold mb-0">Arjun Mehta</h6>
+                  <small class="text-muted">Product Manager</small>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">"Rented the Range Rover Velar for a 4-day mountain road trip. Smooth booking process and responsive support when we extended by a day."</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="avatar-circle me-3">SR</div>
+                <div>
+                  <h6 class="fw-bold mb-0">Sophia Reynolds</h6>
+                  <small class="text-muted">Travel Photographer</small>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">"The BMW 330i drove like brand new. Having clear pricing upfront made expensing my business trip effortless."</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="avatar-circle me-3">DK</div>
+                <div>
+                  <h6 class="fw-bold mb-0">Daniel Kim</h6>
+                  <small class="text-muted">Management Consultant</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. COMPREHENSIVE FOOTER ==================== -->
+  <footer id="contact" class="custom-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25 footer-cols">
+        <!-- Column 1: Brand Summary -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="d-inline-flex align-items-center fw-bold fs-4 text-white text-decoration-none mb-3" href="#home">
+            <span class="brand-icon me-2"><i class="bi bi-speedometer2"></i></span>
+            VELOCE<span class="text-accent">.</span>
+          </a>
+          <p class="text-light opacity-75 small pe-lg-4">
+            Modern self-drive and executive car rentals engineered for speed, transparency, and comfort across major airports and city centers.
+          </p>
+          <div class="d-flex gap-3 mt-3 justify-content-center justify-content-sm-start">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="col-12 col-sm-6 col-lg-2">
+          <h6 class="fw-bold text-uppercase small text-accent mb-3">Quick Links</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><a href="#home">Home</a></li>
+            <li class="mb-2"><a href="#fleet">Vehicle Fleet</a></li>
+            <li class="mb-2"><a href="#how-it-works">How It Works</a></li>
+            <li class="mb-2"><a href="#offers">Weekend Offers</a></li>
+            <li class="mb-2"><a href="#reviews">Customer Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Support & Policies -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase small text-accent mb-3">Support & Policies</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><a href="#">24/7 Roadside Help</a></li>
+            <li class="mb-2"><a href="#">Insurance & Coverage</a></li>
+            <li class="mb-2"><a href="#">Fuel & Mileage Policy</a></li>
+            <li class="mb-2"><a href="#">Terms & Conditions</a></li>
+            <li class="mb-2"><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="col-12 col-lg-3">
+          <h6 class="fw-bold text-uppercase small text-accent mb-3">Exclusive Deals</h6>
+          <p class="text-light opacity-75 small">Subscribe for seasonal rate drops and VIP fleet upgrades.</p>
+          <form id="newsletterForm" class="d-flex flex-column gap-2">
+            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-accent fw-semibold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-4 text-center text-light opacity-50 small">
+        &copy; 2026 Veloce Rentals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. INTERACTIVE BOOKING MODAL ==================== -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-dark-navy text-white rounded-top-4">
+          <h5 class="modal-title fw-bold" id="bookingModalLabel">
+            <i class="bi bi-car-front text-accent me-2"></i>Complete Your Reservation
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Success Alert (Hidden initially) -->
+          <div id="bookingSuccessAlert" class="alert alert-success d-none" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Booking Confirmed!</strong> Check your email for your digital pickup pass.
+          </div>
+
+          <form id="modalBookingForm">
+            <div class="mb-3">
+              <label for="selectedVehicleInput" class="form-label fw-semibold small">Selected Vehicle</label>
+              <input type="text" class="form-control bg-light fw-bold" id="selectedVehicleInput" readonly />
+            </div>
+            <div class="mb-3">
+              <label for="customerName" class="form-label fw-semibold small">Full Name</label>
+              <input type="text" class="form-control" id="customerName" placeholder="e.g., Alex Morgan" required />
+            </div>
+            <div class="mb-3">
+              <label for="customerEmail" class="form-label fw-semibold small">Email Address</label>
+              <input type="email" class="form-control" id="customerEmail" placeholder="alex@example.com" required />
+            </div>
+            <div class="mb-3">
+              <label for="customerPhone" class="form-label fw-semibold small">Phone Number</label>
+              <input type="tel" class="form-control" id="customerPhone" placeholder="+1 (555) 234-5678" required />
+            </div>
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-accent btn-lg fw-bold">Confirm Reservation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Inline Interactivity Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const fleetItems = document.querySelectorAll(".fleet-item");
+
+      // 1. Fleet Category Filtering
+      function filterFleet(category) {
+        fleetItems.forEach((item) => {
+          const itemCat = item.getAttribute("data-category");
+          if (category === "all" || itemCat === category) {
+            item.classList.remove("d-none");
+          } else {
+            item.classList.add("d-none");
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterFleet(btn.getAttribute("data-filter"));
+        });
+      });
+
+      // 2. Hero Search Bar -> Filters Fleet & Smooth Scrolls
+      const quickSearchForm = document.getElementById("quickSearchForm");
+      quickSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const selectedType = document.getElementById("carTypeSelect").value;
+        filterButtons.forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-filter") === selectedType);
+        });
+        filterFleet(selectedType);
+        document.getElementById("fleet").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // 3. Pre-fill Modal with Selected Car Name
+      const bookingModal = document.getElementById("bookingModal");
+      const selectedVehicleInput = document.getElementById("selectedVehicleInput");
+      const bookingSuccessAlert = document.getElementById("bookingSuccessAlert");
+      const modalBookingForm = document.getElementById("modalBookingForm");
+
+      bookingModal.addEventListener("show.bs.modal", (event) => {
+        const triggerBtn = event.relatedTarget;
+        const carName = triggerBtn ? triggerBtn.getAttribute("data-car") : "Standard Vehicle";
+        selectedVehicleInput.value = carName;
+        bookingSuccessAlert.classList.add("d-none");
+        modalBookingForm.classList.remove("d-none");
+      });
+
+      // 4. Handle Modal Booking Confirmation
+      modalBookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        bookingSuccessAlert.classList.remove("d-none");
+        modalBookingForm.reset();
+        setTimeout(() => {
+          const modalInstance = bootstrap.Modal.getInstance(bookingModal);
+          modalInstance.hide();
+        }, 2000);
+      });
+
+      // 5. Newsletter Subscription Feedback
+      document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Thanks for subscribing to Veloce Rentals! Check your inbox for 15% off.");
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
